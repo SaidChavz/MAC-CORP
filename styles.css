@@ -1,0 +1,241 @@
+/* ======== General ======== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f4f8;
+    color: #333;
+}
+
+ul {
+    list-style: none; /* Quita viñetas de TODAS las listas */
+    margin: 0;
+    padding: 0;
+}
+
+/* ======== Menú de navegación ======== */
+nav {
+    background-color: #ff0d00;
+    padding: 10px 0;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+}
+
+.menu li {
+    position: relative;
+}
+
+.menu li a {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    white-space: nowrap; /* Evita que se corte el texto */
+}
+
+.menu li a:hover {
+    background-color: #ff6600;
+    color: white;
+    transition: 0.3s;
+}
+
+/* ======== Submenú ======== */
+.submenu {
+    display: none;
+    position: absolute;
+    background-color: #05428d;
+    min-width: 220px;
+}
+
+.submenu li a {
+    padding: 10px;
+    color: white;
+}
+
+.menu li:hover .submenu {
+    display: block;
+}
+
+/* ======== Logo ======== */
+.logo {
+    display: block;
+    margin: 50px auto;
+    max-width: 150px;
+}
+
+/* ======== Sección de contenido ======== */
+.contenido {
+    text-align: center;
+    padding: 20px;
+}
+
+.titulo-animado {
+    color: #0034d1;
+    font-size: 2em;
+    text-transform: uppercase;
+}
+
+/* ======== Botones ======== */
+.boton {
+    display: inline-block;
+    background-color: #ff6600;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.boton:hover {
+    background-color: #cc5200;
+    transition: 0.3s;
+}
+
+/* ======== Redes sociales ======== */
+.icono-red {
+    width: 40px;
+    height: auto;
+    margin: 15px;
+    transition: transform 0.3s;
+}
+
+.icono-red:hover {
+    transform: scale(1.2);
+}
+
+/* ======== Footer ======== */
+footer {
+    background-color: #efefef;
+    color: rgb(11, 10, 10);
+    padding: 15px 0;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* ======== Carrusel ======== */
+.carrusel {
+    position: relative;
+    max-width: 900px;
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.carrusel-slide img {
+    width: 90%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.prev:hover, .next:hover {
+    background: rgba(0,0,0,0.8);
+}
+
+.prev {
+    left: 15px;
+}
+
+.next {
+    right: 15px;
+}
+
+/* ======== Carrusel de Visión ======== */
+.carrusel-scroll {
+    max-width: 1000px;
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.scroll-contenedor {
+    display: flex;
+    gap: 10px;
+    animation: scroll-horizontal 15s linear infinite;
+}
+
+.scroll-contenedor img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 8px;
+}
+
+@keyframes scroll-horizontal {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Modo móvil */
+@media (max-width: 768px) {
+    .scroll-contenedor {
+        animation: none;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+    .scroll-contenedor img {
+        scroll-snap-align: center;
+    }
+}
+
+/* ======== Imágenes de proyectos ======== */
+.imagen-proyecto {
+    display: block;
+    max-width: 250px;
+    height: auto;
+    margin: 15px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+/* ======== Sección de videos lado a lado ======== */
+.videos-section {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 20px 0;
+}
+
+.video-container {
+    max-width: 400px;
+    text-align: center;
+}
+
+.video-container video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+

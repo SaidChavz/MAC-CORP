@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión - M.A.C CORP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Menú de navegación -->
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="mision.html">Misión</a></li>
+            <li><a href="vision.html">Visión</a></li>
+            <li>
+                <a href="proyectos.html">Proyectos</a>
+                <ul class="submenu">
+                    <li><a href="proyectos.html#papalote">Papalote</a></li>
+                    <li><a href="proyectos.html#laboratorio">Laboratorio de Infraestructura Digital</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Misión -->
+    <section class="contenido">
+        <h1 class="titulo-animado">Nuestra Misión</h1>
+        <p>
+            En <strong>M.A.C CORP</strong> trabajamos para transformar ideas en realidades tecnológicas que impulsen el desarrollo 
+            de nuestros clientes. Nuestro compromiso es brindar <strong>soluciones innovadoras, eficientes y personalizadas</strong> 
+            que generen un impacto positivo en su crecimiento y competitividad.
+        </p>
+        <p>
+            Nos dedicamos a crear proyectos que integren <strong>calidad, creatividad y tecnología</strong>, fomentando relaciones 
+            de confianza a largo plazo y contribuyendo al progreso de la sociedad.
+        </p>
+        <p>
+            Creemos que el éxito de nuestros clientes es también nuestro éxito, y por eso ponemos pasión, 
+            experiencia y dedicación en cada paso que damos.
+        </p>
+    </section>
+
+    <!-- Carrusel -->
+    <section class="carrusel">
+        <div class="carrusel-contenedor">
+            <div class="carrusel-slide">
+                <img src="img1.jpeg" alt="Imagen 1">
+            </div>
+            <div class="carrusel-slide">
+                <img src="img2.jpeg" alt="Imagen 2">
+            </div>
+            <div class="carrusel-slide">
+                <img src="logo_empresa.png" alt="Imagen 3">
+            </div>
+        </div>
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </section>
+
+    <!-- Redes sociales -->
+ <footer>
+    <p>Síguenos en:</p>
+    <a href="https://www.facebook.com/share/19YXGpQcjt/"><img src="facebook.png" alt="Facebook" class="icono-red"></a>
+    <a href="https://www.instagram.com/m.a.c_corporation?igsh=MXo0cW9yYzR4dWpw"><img src="instagram.png" alt="Instagram" class="icono-red"></a>
+    <a href="https://youtu.be/sejxn1uauLw?si=EMmSsu0N09R0H7d7"><img src="youtube.png" alt="YouTube" class="icono-red"></a>
+
+    <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ccc;">
+
+    <p>
+        📍 Ubicación: Carretera Fed.Iguala - Taxco Km 105, Puente Campuzano, Taxco de Alarcón Gro. C.P 40321<br>
+        📧 Correo: <a href="24150016@upg.edu.mx">24150016@upg.edu.mx</a>
+        📞 Teléfono: <a href="tel:7621248390 7621127575 7621283000">tel:7621248390 7621127575 7621283000</a> 
+    </p>
+</footer>
+    <!-- Script para el carrusel automático -->
+    <script>
+        const slides = document.querySelectorAll(".carrusel-slide");
+        let index = 0;
+        let intervalo;
+
+        function mostrarSlide(n) {
+            slides.forEach((slide, i) => {
+                slide.style.display = (i === n) ? "block" : "none";
+            });
+        }
+
+        function siguienteSlide() {
+            index = (index + 1) % slides.length;
+            mostrarSlide(index);
+        }
+
+        function anteriorSlide() {
+            index = (index - 1 + slides.length) % slides.length;
+            mostrarSlide(index);
+        }
+
+        document.querySelector(".next").addEventListener("click", () => {
+            siguienteSlide();
+            reiniciarAuto();
+        });
+
+        document.querySelector(".prev").addEventListener("click", () => {
+            anteriorSlide();
+            reiniciarAuto();
+        });
+
+        function iniciarAuto() {
+            intervalo = setInterval(siguienteSlide, 5000); // cambia cada 5 segundos
+        }
+
+        function reiniciarAuto() {
+            clearInterval(intervalo);
+            iniciarAuto();
+        }
+
+        // Inicializar
+        mostrarSlide(index);
+        iniciarAuto();
+    </script>
+</body>
+</html>
+
+
